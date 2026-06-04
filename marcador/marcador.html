@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/styleMarcador.css">
+    <title>Marcador de Vôlei – Escola DL</title>
+</head>
+
+<body>
+
+    <!-- Sparkle stars -->
+    <div class="stars-container" aria-hidden="true">
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+        <span class="star">✦</span>
+        <span class="star">+</span>
+        <span class="star">✦</span>
+        <span class="star">+</span>
+        <span class="star">✦</span>
+    </div>
+
+    <div class="marcador-page">
+
+        <!-- Header com logo -->
+        <header class="sorteador-header">
+            <img src="../assets/profile.png" alt="Logo Escola DL" class="sorteador-logo">
+            <a href="../index.html" class="sorteador-back">← Voltar</a>
+            <h1 class="sorteador-title">🏐 Marcador de Vôlei</h1>
+            <p class="sorteador-subtitle">Escola de Voleibol Diego Lara</p>
+        </header>
+
+        <!-- Card principal -->
+        <main class="marcador-card">
+
+            <!-- Configuração de sets -->
+            <div class="config-section">
+                <label class="config-label">Melhor de:</label>
+                <div class="config-btns">
+                    <button class="config-btn active" id="btn1set" onclick="setSetsConfig(1)">1 set</button>
+                    <button class="config-btn" id="btn3sets" onclick="setSetsConfig(3)">3 sets</button>
+                    <button class="config-btn" id="btn5sets" onclick="setSetsConfig(5)">5 sets</button>
+                </div>
+            </div>
+
+            <!-- Placar de sets -->
+            <div class="sets-score" id="setsScore">
+                <div class="set-badge" id="setsA">
+                    <span id="setsAVal">0</span>
+                    <small>sets</small>
+                </div>
+                <div class="sets-label">SETS</div>
+                <div class="set-badge" id="setsB">
+                    <span id="setsBVal">0</span>
+                    <small>sets</small>
+                </div>
+            </div>
+
+            <!-- Nomes dos times -->
+            <div class="teams-names">
+                <input type="text" class="team-name-input" id="nameA" value="Time A" maxlength="16" placeholder="Time A">
+                <div class="vs-sep">×</div>
+                <input type="text" class="team-name-input" id="nameB" value="Time B" maxlength="16" placeholder="Time B">
+            </div>
+
+            <!-- Placar principal -->
+            <div class="placar-row">
+                <!-- Time A -->
+                <div class="time-col">
+                    <button class="btn-score btn-minus" onclick="changeScore('A', -1)" aria-label="Diminuir ponto Time A">−</button>
+                    <div class="score-display" id="scoreA">0</div>
+                    <button class="btn-score btn-plus" onclick="changeScore('A', 1)" aria-label="Adicionar ponto Time A">+</button>
+                    <div class="serve-indicator" id="serveA" title="Saque">🏐</div>
+                </div>
+
+                <!-- Centro -->
+                <div class="center-col">
+                    <div class="set-indicator" id="setIndicator">SET 1</div>
+                    <div class="score-divider">:</div>
+                    <div class="timer-display" id="timerDisplay">00:00</div>
+                    <button class="btn-timer" id="btnTimer" onclick="toggleTimer()">▶ Iniciar</button>
+                </div>
+
+                <!-- Time B -->
+                <div class="time-col">
+                    <button class="btn-score btn-minus" onclick="changeScore('B', -1)" aria-label="Diminuir ponto Time B">−</button>
+                    <div class="score-display" id="scoreB">0</div>
+                    <button class="btn-score btn-plus" onclick="changeScore('B', 1)" aria-label="Adicionar ponto Time B">+</button>
+                    <div class="serve-indicator" id="serveB" title="Saque" style="visibility:hidden">🏐</div>
+                </div>
+            </div>
+
+            <!-- Ações rápidas -->
+            <div class="actions-row">
+                <button class="btn-action" onclick="proxSet()" id="btnProxSet">Próximo Set →</button>
+                <button class="btn-action btn-action-warn" onclick="resetSet()">↺ Reiniciar Set</button>
+                <button class="btn-action btn-action-danger" onclick="resetAll()">✕ Zerar Tudo</button>
+            </div>
+
+            <!-- Histórico de sets -->
+            <div class="sets-history" id="setsHistory"></div>
+
+            <!-- Aviso de vencedor -->
+            <div class="winner-banner" id="winnerBanner" style="display:none"></div>
+
+        </main>
+
+    </div>
+
+    <script src="../js/marcador.js"></script>
+</body>
+</html>
