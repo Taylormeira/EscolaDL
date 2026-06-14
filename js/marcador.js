@@ -1,44 +1,49 @@
-/* ===== MARCADOR DE VÔLEI – Escola DL ===== */
+/* =====================================================
+   MARCADOR DE VÔLEI – Escola DL
+   marcador.js
+   ===================================================== */
 
-// ─── Estado da partida ──────────────────────────────────────────────
+// ── Estado da partida ───────────────────────────────────
 let state = {
-    scoreA: 0,
-    scoreB: 0,
-    setsA: 0,
-    setsB: 0,
-    currentSet: 1,
-    setsConfig: 1,        // melhor de 1, 3 ou 5
-    serving: 'A',         // quem está sacando
-    history: [],          // histórico de sets
-    timerSeconds: 0,
-    timerRunning: false,
+    scoreA:        0,
+    scoreB:        0,
+    setsA:         0,
+    setsB:         0,
+    currentSet:    1,
+    setsConfig:    1,       // melhor de 1, 3 ou 5
+    serving:       'A',     // quem está sacando
+    history:       [],      // histórico de sets
+    timerSeconds:  0,
+    timerRunning:  false,
     timerInterval: null,
-    matchOver: false,
+    matchOver:     false,
 };
 
-// ─── Inicialização ───────────────────────────────────────────────────
+// ── Inicialização ────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
     render();
 });
 
-// ─── Configuração de sets ────────────────────────────────────────────
+// ── Configuração de sets ─────────────────────────────────
 function setSetsConfig(n) {
     if (state.matchOver) return;
+
     state.setsConfig = n;
+
     document.querySelectorAll('.config-btn').forEach(b => b.classList.remove('active'));
     const ids = { 1: 'btn1set', 3: 'btn3sets', 5: 'btn5sets' };
     document.getElementById(ids[n]).classList.add('active');
-    // Esconder placar de sets se for melhor de 1
+
+    // Esconde placar de sets quando for melhor de 1
     document.getElementById('setsScore').style.display = n === 1 ? 'none' : 'flex';
 }
 
-// ─── Alterar placar ───────────────────────────────────────────────────
+// ── Alterar placar ───────────────────────────────────────
 function changeScore(team, delta) {
     if (state.matchOver) return;
 
     if (team === 'A') {
         state.scoreA = Math.max(0, state.scoreA + delta);
-        // Ponto marcado → troca o saque para o time que fez o ponto
         if (delta > 0) state.serving = 'A';
     } else {
         state.scoreB = Math.max(0, state.scoreB + delta);
@@ -49,13 +54,13 @@ function changeScore(team, delta) {
     checkSetWin();
 }
 
-// ─── Verificar fim de set ─────────────────────────────────────────────
+// ── Verificar fim de set ─────────────────────────────────
 function checkSetWin() {
     const a = state.scoreA;
     const b = state.scoreB;
 
-    // Set normal: 25 pontos com vantagem de 2
-    // Tie-break (set decisivo): 15 pontos com vantagem de 2
+    // Set normal: 25 pts com vantagem de 2
+    // Tie-break (set decisivo): 15 pts com vantagem de 2
     const isTiebreak = (state.setsConfig >= 3) && isLastSet();
     const target = isTiebreak ? 15 : 25;
 
@@ -64,23 +69,24 @@ function checkSetWin() {
 
     if (!aWon && !bWon) return;
 
-    const winner = aWon ? 'A' : 'B';
-    const nameWinner = winner === 'A'
-        ? document.getElementById('nameA').value || 'Time A'
-        : document.getElementById('nameB').value || 'Time B';
+    const winner      = aWon ? 'A' : 'B';
+    const nameWinner  = winner === 'A'
+        ? (document.getElementById('nameA').value || 'Time A')
+        : (document.getElementById('nameB').value || 'Time B');
 
-    // Salva histórico
+    // Salva histórico do set
     state.history.push({
-        set: state.currentSet,
+        set:    state.currentSet,
         scoreA: state.scoreA,
         scoreB: state.scoreB,
         winner: nameWinner,
     });
 
     if (winner === 'A') state.setsA++;
-    else state.setsB++;
+    else                state.setsB++;
 
     const setsNeeded = Math.ceil(state.setsConfig / 2);
+
     if (state.setsA >= setsNeeded || state.setsB >= setsNeeded) {
         state.matchOver = true;
         render();
@@ -89,10 +95,10 @@ function checkSetWin() {
     }
 
     // Próximo set automático
-    state.scoreA = 0;
-    state.scoreB = 0;
+    state.scoreA   = 0;
+    state.scoreB   = 0;
     state.currentSet++;
-    state.serving = winner === 'A' ? 'B' : 'A'; // quem perdeu começa sacando
+    state.serving  = winner === 'A' ? 'B' : 'A'; // quem perdeu começa sacando
     render();
     renderHistory();
 }
@@ -102,20 +108,23 @@ function isLastSet() {
     return (state.setsA === setsNeeded - 1 && state.setsB === setsNeeded - 1);
 }
 
-// ─── Ações ────────────────────────────────────────────────────────────
+// ── Ações ────────────────────────────────────────────────
 function proxSet() {
     if (state.matchOver) return;
+
     const nameA = document.getElementById('nameA').value || 'Time A';
     const nameB = document.getElementById('nameB').value || 'Time B';
 
     state.history.push({
-        set: state.currentSet,
+        set:    state.currentSet,
         scoreA: state.scoreA,
         scoreB: state.scoreB,
-        winner: state.scoreA > state.scoreB ? nameA : (state.scoreB > state.scoreA ? nameB : '—'),
+        winner: state.scoreA > state.scoreB ? nameA
+              : state.scoreB > state.scoreA ? nameB
+              : '—',
     });
 
-    if (state.scoreA > state.scoreB) state.setsA++;
+    if      (state.scoreA > state.scoreB) state.setsA++;
     else if (state.scoreB > state.scoreA) state.setsB++;
 
     state.scoreA = 0;
@@ -133,22 +142,21 @@ function resetSet() {
 }
 
 function resetAll() {
-    // Para o timer
     stopTimer();
 
     state = {
-        scoreA: 0,
-        scoreB: 0,
-        setsA: 0,
-        setsB: 0,
-        currentSet: 1,
-        setsConfig: state.setsConfig,
-        serving: 'A',
-        history: [],
-        timerSeconds: 0,
-        timerRunning: false,
+        scoreA:        0,
+        scoreB:        0,
+        setsA:         0,
+        setsB:         0,
+        currentSet:    1,
+        setsConfig:    state.setsConfig,
+        serving:       'A',
+        history:       [],
+        timerSeconds:  0,
+        timerRunning:  false,
         timerInterval: null,
-        matchOver: false,
+        matchOver:     false,
     };
 
     document.getElementById('winnerBanner').style.display = 'none';
@@ -156,21 +164,19 @@ function resetAll() {
     render();
 }
 
-// ─── Timer ─────────────────────────────────────────────────────────────
+// ── Timer ────────────────────────────────────────────────
 function toggleTimer() {
-    if (state.timerRunning) {
-        stopTimer();
-    } else {
-        startTimer();
-    }
+    if (state.timerRunning) stopTimer();
+    else                    startTimer();
 }
 
 function startTimer() {
-    state.timerRunning = true;
+    state.timerRunning  = true;
     state.timerInterval = setInterval(() => {
         state.timerSeconds++;
         renderTimer();
     }, 1000);
+
     const btn = document.getElementById('btnTimer');
     btn.textContent = '⏸ Pausar';
     btn.classList.add('running');
@@ -179,6 +185,7 @@ function startTimer() {
 function stopTimer() {
     clearInterval(state.timerInterval);
     state.timerRunning = false;
+
     const btn = document.getElementById('btnTimer');
     if (btn) {
         btn.textContent = '▶ Continuar';
@@ -193,7 +200,7 @@ function renderTimer() {
         String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
 }
 
-// ─── Render principal ─────────────────────────────────────────────────
+// ── Render principal ─────────────────────────────────────
 function render() {
     // Placar
     setWithBump('scoreA', state.scoreA);
@@ -207,42 +214,47 @@ function render() {
     document.getElementById('setsA').classList.toggle('winning', state.setsA >= setsNeeded);
     document.getElementById('setsB').classList.toggle('winning', state.setsB >= setsNeeded);
 
-    // Indicador de set
+    // Indicador de set / tie-break
     const isTiebreak = state.setsConfig >= 3 && isLastSet();
     document.getElementById('setIndicator').textContent =
         isTiebreak ? 'TIE-BREAK' : `SET ${state.currentSet}`;
 
-    // Saque
+    // Indicador de saque
     document.getElementById('serveA').style.visibility = state.serving === 'A' ? 'visible' : 'hidden';
     document.getElementById('serveB').style.visibility = state.serving === 'B' ? 'visible' : 'hidden';
 
-    // Visibilidade dos sets (melhor de 1 esconde)
+    // Visibilidade do placar de sets
     document.getElementById('setsScore').style.display =
         state.setsConfig === 1 ? 'none' : 'flex';
 
     renderHistory();
 }
 
+// Animação de bump ao marcar ponto
 let lastScoreA = 0;
 let lastScoreB = 0;
 
 function setWithBump(id, value) {
-    const el = document.getElementById(id);
+    const el   = document.getElementById(id);
     const prev = id === 'scoreA' ? lastScoreA : lastScoreB;
+
     el.textContent = value;
+
     if (value > prev) {
         el.classList.remove('bump');
-        void el.offsetWidth; // reflow
+        void el.offsetWidth; // força reflow para reiniciar a animação
         el.classList.add('bump');
         setTimeout(() => el.classList.remove('bump'), 200);
     }
+
     if (id === 'scoreA') lastScoreA = value;
-    else lastScoreB = value;
+    else                 lastScoreB = value;
 }
 
-// ─── Histórico de sets ────────────────────────────────────────────────
+// ── Histórico de sets ────────────────────────────────────
 function renderHistory() {
     const container = document.getElementById('setsHistory');
+
     if (state.history.length === 0) {
         container.innerHTML = '';
         return;
@@ -257,10 +269,10 @@ function renderHistory() {
     `).join('');
 }
 
-// ─── Banner de vencedor ───────────────────────────────────────────────
+// ── Banner de vencedor ───────────────────────────────────
 function showWinner(name) {
     const banner = document.getElementById('winnerBanner');
-    banner.innerHTML = `🏆 ${name} venceu a partida! 🏆`;
+    banner.innerHTML  = `🏆 ${name} venceu a partida! 🏆`;
     banner.style.display = 'block';
     stopTimer();
 }
