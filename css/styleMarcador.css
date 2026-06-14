@@ -114,9 +114,7 @@ html, body {
     flex-shrink: 0;
 }
 
-.header-text {
-    min-width: 0;
-}
+.header-text { min-width: 0; }
 
 .header-title {
     font-size: 15px;
@@ -139,10 +137,12 @@ html, body {
     flex-shrink: 0;
     transition: color 0.2s;
 }
+.back-link:hover { color: #fff; }
 
-.back-link:hover {
-    color: #fff;
-}
+/* =====================================================
+   PORTRAIT – layout em coluna, cada seção com
+   tamanho fixo para nunca vazar da tela
+   ===================================================== */
 
 /* ── Card principal ──────────────────────────────────── */
 .card {
@@ -154,22 +154,25 @@ html, body {
     -webkit-backdrop-filter: blur(14px);
     border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 18px;
+
+    /* Coluna com tamanhos controlados */
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-evenly;
     padding: 10px 12px;
-    gap: 8px;
+    gap: 0;
     overflow: hidden;
 }
 
-/* ── Configuração de sets ─────────────────────────────── */
+/* ── Config de sets: altura fixa ─────────────────────── */
 .config-section {
+    flex-shrink: 0;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    flex-shrink: 0;
+    width: 100%;
 }
 
 .config-label {
@@ -178,15 +181,13 @@ html, body {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
-.config-btns {
-    display: flex;
-    gap: 6px;
-}
+.config-btns { display: flex; gap: 6px; }
 
 .config-btn {
-    padding: 5px 14px;
+    padding: 4px 14px;
     border-radius: 20px;
     border: 2px solid #1e4060;
     background: transparent;
@@ -195,21 +196,24 @@ html, body {
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
-
 .config-btn.active {
     background: #eab308;
     border-color: #eab308;
     color: #0a1628;
 }
 
-/* ── Placar de sets ──────────────────────────────────── */
+/* ── Placar de sets: altura fixa ─────────────────────── */
 .sets-score {
+    flex-shrink: 0;
+    height: 52px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 18px;
-    flex-shrink: 0;
+    width: 100%;
 }
 
 .set-badge {
@@ -223,27 +227,10 @@ html, body {
     min-width: 56px;
     transition: border-color 0.3s;
 }
-
-.set-badge span {
-    font-size: 24px;
-    font-weight: 800;
-    color: #fff;
-    line-height: 1;
-}
-
-.set-badge small {
-    font-size: 9px;
-    color: #64748b;
-    text-transform: uppercase;
-}
-
-.set-badge.winning {
-    border-color: #eab308;
-}
-
-.set-badge.winning span {
-    color: #eab308;
-}
+.set-badge span { font-size: 22px; font-weight: 800; color: #fff; line-height: 1; }
+.set-badge small { font-size: 9px; color: #64748b; text-transform: uppercase; }
+.set-badge.winning { border-color: #eab308; }
+.set-badge.winning span { color: #eab308; }
 
 .sets-label {
     color: #475569;
@@ -253,13 +240,15 @@ html, body {
     text-transform: uppercase;
 }
 
-/* ── Nomes dos times ─────────────────────────────────── */
+/* ── Nomes dos times: altura fixa ────────────────────── */
 .teams-names {
+    flex-shrink: 0;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    flex-shrink: 0;
+    width: 100%;
 }
 
 .team-name-input {
@@ -270,31 +259,24 @@ html, body {
     font-size: 14px;
     font-weight: 800;
     text-align: center;
-    padding: 6px 10px;
-    width: 120px;
+    padding: 5px 8px;
+    width: 110px;
     text-transform: uppercase;
     outline: none;
     transition: border-color 0.2s;
 }
+.team-name-input:focus { border-color: #eab308; }
 
-.team-name-input:focus {
-    border-color: #eab308;
-}
+.vs-sep { color: #475569; font-size: 16px; font-weight: 700; }
 
-.vs-sep {
-    color: #475569;
-    font-size: 16px;
-    font-weight: 700;
-}
-
-/* ── Placar principal ────────────────────────────────── */
+/* ── Placar principal: ocupa o espaço restante ───────── */
 .placar-row {
+    flex: 1;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 16px;
-    flex: 1;
-    min-height: 0;
+    gap: 12px;
     width: 100%;
 }
 
@@ -302,76 +284,59 @@ html, body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex: 1;
 }
 
+/* Botões de ponto */
 .btn-score {
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     border-radius: 50%;
     border: 2.5px solid #16a34a;
     background: transparent;
     color: #16a34a;
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.15s;
-    line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Garante que o clique funcione */
+    flex-shrink: 0;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
+.btn-score:active { transform: scale(0.92); background: rgba(22, 163, 74, 0.2); }
 
-.btn-score:active {
-    transform: scale(0.92);
-    background: rgba(22, 163, 74, 0.2);
-}
+.btn-minus { border-color: #1e4060; color: #475569; }
+.btn-minus:active { background: rgba(30, 64, 96, 0.3); }
 
-.btn-minus {
-    border-color: #1e4060;
-    color: #475569;
-}
-
-.btn-minus:active {
-    background: rgba(30, 64, 96, 0.3);
-}
-
+/* Número do placar escala com o espaço disponível */
 .score-display {
-    font-size: clamp(48px, 12vw, 80px);
+    font-size: clamp(44px, 14vw, 90px);
     font-weight: 900;
     color: #fff;
     line-height: 1;
-    min-width: 70px;
     text-align: center;
 }
 
-.score-display.bump {
-    animation: bump 0.2s ease;
-}
-
+.score-display.bump { animation: bump 0.2s ease; }
 @keyframes bump {
     0%   { transform: scale(1); }
     50%  { transform: scale(1.18); }
     100% { transform: scale(1); }
 }
 
-.serve-indicator {
-    font-size: 20px;
-    min-height: 24px;
-    line-height: 1;
-}
+.serve-indicator { font-size: 20px; min-height: 24px; line-height: 1; }
 
-/* ── Centro (set / timer) ────────────────────────────── */
+/* ── Centro ──────────────────────────────────────────── */
 .center-col {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
-    min-width: 90px;
+    gap: 5px;
+    min-width: 88px;
     flex-shrink: 0;
 }
 
@@ -383,12 +348,7 @@ html, body {
     letter-spacing: 1px;
 }
 
-.score-divider {
-    font-size: 32px;
-    font-weight: 900;
-    color: #334155;
-    line-height: 1;
-}
+.score-divider { font-size: 30px; font-weight: 900; color: #334155; line-height: 1; }
 
 .timer-display {
     font-size: 20px;
@@ -411,22 +371,22 @@ html, body {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
+.btn-timer.running { background: rgba(234, 179, 8, 0.3); }
 
-.btn-timer.running {
-    background: rgba(234, 179, 8, 0.3);
-}
-
-/* ── Ações ───────────────────────────────────────────── */
+/* ── Ações: altura fixa ──────────────────────────────── */
 .actions-row {
+    flex-shrink: 0;
+    height: 40px;
     display: flex;
+    align-items: center;
     gap: 6px;
     justify-content: center;
-    flex-wrap: nowrap;
-    flex-shrink: 0;
+    width: 100%;
+    margin-top: 4px;
 }
 
 .btn-action {
-    padding: 7px 12px;
+    padding: 6px 10px;
     border-radius: 8px;
     border: 1.5px solid #1e4060;
     background: rgba(30, 64, 96, 0.4);
@@ -439,31 +399,20 @@ html, body {
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
+.btn-action:hover { border-color: #3b82f6; color: #fff; }
+.btn-action-warn  { border-color: #b45309; color: #f59e0b; }
+.btn-action-danger { border-color: #991b1b; color: #f87171; }
 
-.btn-action:hover {
-    border-color: #3b82f6;
-    color: #fff;
-}
-
-.btn-action-warn {
-    border-color: #b45309;
-    color: #f59e0b;
-}
-
-.btn-action-danger {
-    border-color: #991b1b;
-    color: #f87171;
-}
-
-/* ── Histórico de sets ───────────────────────────────── */
+/* ── Histórico: altura fixa ──────────────────────────── */
 .sets-history {
+    flex-shrink: 0;
+    max-height: 56px;
+    overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    overflow-y: auto;
-    max-height: 70px;
+    gap: 3px;
     width: 100%;
-    flex-shrink: 0;
+    margin-top: 4px;
 }
 
 .set-history-item {
@@ -472,118 +421,105 @@ html, body {
     gap: 10px;
     background: rgba(30, 64, 96, 0.35);
     border-radius: 6px;
-    padding: 4px 12px;
+    padding: 3px 12px;
     font-size: 11px;
 }
-
 .set-history-label  { color: #64748b; }
 .set-history-score  { color: #fff; font-weight: 700; flex: 1; text-align: center; }
 .set-history-winner { color: #eab308; }
 
 /* ── Banner vencedor ─────────────────────────────────── */
 .winner-banner {
+    flex-shrink: 0;
     background: linear-gradient(135deg, #eab308, #ca8a04);
     color: #0a1628;
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 8px 18px;
     text-align: center;
     font-weight: 800;
-    font-size: 15px;
-    flex-shrink: 0;
+    font-size: 14px;
     width: 100%;
+    margin-top: 4px;
 }
 
 /* =====================================================
-   LANDSCAPE – sem scroll, tudo em uma tela
+   LANDSCAPE – layout em linha, sem scroll
    ===================================================== */
 @media (orientation: landscape) and (max-height: 520px) {
 
-    html, body {
-        overflow: hidden;
-    }
+    html, body { overflow: hidden; }
 
-    .header {
-        padding: 4px 14px;
-    }
-
-    .logo-small {
-        width: 30px;
-        height: 30px;
-    }
-
-    .header-title    { font-size: 13px; }
+    /* Header menor */
+    .header        { padding: 3px 14px; }
+    .logo-small    { width: 28px; height: 28px; }
+    .header-title  { font-size: 12px; }
     .header-subtitle { display: none; }
 
-    /* Card vira linha */
+    /* Card vira linha horizontal */
     .card {
         flex-direction: row;
         flex-wrap: nowrap;
-        align-items: center;
-        justify-content: space-between;
-        padding: 6px 10px;
-        gap: 6px;
+        align-items: stretch;
+        padding: 6px 8px;
+        gap: 8px;
         margin: 0 6px 6px;
+        height: auto;
     }
 
-    /* Painel esquerdo: config + sets + nomes empilhados */
-    .config-section,
-    .sets-score,
-    .teams-names {
-        flex-shrink: 0;
-    }
-
-    .card > .config-section,
-    .card > .sets-score,
-    .card > .teams-names {
-        /* Empurra para uma coluna lateral criando um wrapper virtual via order */
-        order: -1;
-    }
-
-    /* Placar cresce para ocupar o centro */
-    .placar-row {
-        flex: 1;
-        order: 0;
-    }
-
-    /* Ações e histórico ficam à direita */
-    .actions-row {
+    /* ── Coluna esquerda: config + sets + nomes ── */
+    .left-panel-landscape {
+        display: flex;
         flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        flex-shrink: 0;
+        width: 160px;
+    }
+
+    .config-section { height: auto; width: auto; }
+    .sets-score     { height: auto; width: auto; }
+    .teams-names    { height: auto; width: auto; gap: 6px; }
+
+    /* ── Centro: placar ── */
+    .placar-row { flex: 1; }
+
+    /* ── Coluna direita: ações + histórico ── */
+    .right-panel-landscape {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
         gap: 4px;
-        order: 1;
         flex-shrink: 0;
+        width: 100px;
     }
 
-    .sets-history {
-        max-height: 44px;
-        order: 2;
-        flex-shrink: 0;
-        min-width: 100px;
+    .actions-row  { flex-direction: column; height: auto; width: auto; margin-top: 0; gap: 4px; }
+    .sets-history { max-height: 60px; width: auto; margin-top: 0; }
+    .winner-banner { width: auto; margin-top: 0; font-size: 11px; padding: 5px 8px; }
+
+    /* Tamanhos reduzidos */
+    .btn-score       { width: 40px; height: 40px; font-size: 20px; }
+    .score-display   { font-size: clamp(32px, 8vw, 54px); }
+    .serve-indicator { font-size: 14px; min-height: 16px; }
+    .btn-action      { padding: 5px 8px; font-size: 9px; }
+    .config-label    { font-size: 9px; }
+    .config-btn      { padding: 3px 8px; font-size: 10px; }
+    .set-badge span  { font-size: 16px; }
+    .set-badge       { padding: 3px 10px; min-width: 40px; }
+    .team-name-input { font-size: 11px; width: 82px; padding: 3px 5px; }
+    .score-divider   { font-size: 20px; }
+    .timer-display   { font-size: 14px; }
+    .btn-timer       { font-size: 9px; padding: 3px 8px; }
+    .set-indicator   { font-size: 8px; }
+    .center-col      { min-width: 68px; gap: 3px; }
+}
+
+/* ── Portrait: painéis de landscape são invisíveis ───── */
+/* Os wrappers existem no HTML mas em portrait
+   se comportam como se não existissem            */
+@media (orientation: portrait) {
+    .left-panel-landscape,
+    .right-panel-landscape {
+        display: contents; /* passa os filhos direto pro card */
     }
-
-    .winner-banner {
-        order: 3;
-        font-size: 11px;
-        padding: 6px 10px;
-    }
-
-    /* Tamanhos menores */
-    .btn-score        { width: 42px; height: 42px; font-size: 22px; }
-    .score-display    { font-size: clamp(36px, 9vw, 58px); }
-    .serve-indicator  { font-size: 15px; min-height: 18px; }
-
-    .config-label     { font-size: 9px; }
-    .config-btn       { padding: 3px 9px; font-size: 10px; }
-
-    .set-badge span   { font-size: 18px; }
-    .set-badge        { padding: 3px 10px; min-width: 44px; }
-
-    .team-name-input  { font-size: 11px; width: 90px; padding: 4px 6px; }
-
-    .score-divider    { font-size: 22px; }
-    .timer-display    { font-size: 15px; }
-    .btn-timer        { font-size: 9px; padding: 3px 8px; }
-    .set-indicator    { font-size: 8px; }
-    .center-col       { min-width: 70px; gap: 3px; }
-
-    .btn-action       { padding: 5px 8px; font-size: 9px; }
 }

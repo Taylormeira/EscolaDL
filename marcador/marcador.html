@@ -12,7 +12,7 @@
 
     <!-- Fundo com logo desfocado -->
     <div class="bg-wrapper">
-        <img class="bg-logo" id="bgLogo" src="../assets/profile.png" alt="">
+        <img class="bg-logo" src="../assets/profile.png" alt="">
     </div>
     <div class="bg-overlay"></div>
 
@@ -26,9 +26,9 @@
         <span class="star">+</span>
     </div>
 
-    <!-- Página -->
     <div class="page">
 
+        <!-- Header -->
         <header class="header">
             <div class="header-left">
                 <img class="logo-small" src="../assets/profile.png" alt="Logo Escola DL">
@@ -42,37 +42,42 @@
 
         <main class="card">
 
-            <!-- Config de sets -->
-            <div class="config-section">
-                <label class="config-label">Melhor de:</label>
-                <div class="config-btns">
-                    <button class="config-btn active" id="btn1set" onclick="setSetsConfig(1)">1 set</button>
-                    <button class="config-btn" id="btn3sets" onclick="setSetsConfig(3)">3 sets</button>
-                    <button class="config-btn" id="btn5sets" onclick="setSetsConfig(5)">5 sets</button>
+            <!-- ── COLUNA ESQUERDA (landscape) ─────────── -->
+            <div class="left-panel-landscape">
+
+                <!-- Config de sets -->
+                <div class="config-section">
+                    <label class="config-label">Melhor de:</label>
+                    <div class="config-btns">
+                        <button class="config-btn active" id="btn1set"  onclick="setSetsConfig(1)">1 set</button>
+                        <button class="config-btn"        id="btn3sets" onclick="setSetsConfig(3)">3 sets</button>
+                        <button class="config-btn"        id="btn5sets" onclick="setSetsConfig(5)">5 sets</button>
+                    </div>
                 </div>
+
+                <!-- Placar de sets -->
+                <div class="sets-score" id="setsScore" style="display:none">
+                    <div class="set-badge" id="setsA">
+                        <span id="setsAVal">0</span>
+                        <small>sets</small>
+                    </div>
+                    <div class="sets-label">SETS</div>
+                    <div class="set-badge" id="setsB">
+                        <span id="setsBVal">0</span>
+                        <small>sets</small>
+                    </div>
+                </div>
+
+                <!-- Nomes dos times -->
+                <div class="teams-names">
+                    <input type="text" class="team-name-input" id="nameA" value="Time A" maxlength="16" placeholder="Time A">
+                    <div class="vs-sep">×</div>
+                    <input type="text" class="team-name-input" id="nameB" value="Time B" maxlength="16" placeholder="Time B">
+                </div>
+
             </div>
 
-            <!-- Placar de sets -->
-            <div class="sets-score" id="setsScore" style="display:none">
-                <div class="set-badge" id="setsA">
-                    <span id="setsAVal">0</span>
-                    <small>sets</small>
-                </div>
-                <div class="sets-label">SETS</div>
-                <div class="set-badge" id="setsB">
-                    <span id="setsBVal">0</span>
-                    <small>sets</small>
-                </div>
-            </div>
-
-            <!-- Nomes dos times -->
-            <div class="teams-names">
-                <input type="text" class="team-name-input" id="nameA" value="Time A" maxlength="16" placeholder="Time A">
-                <div class="vs-sep">×</div>
-                <input type="text" class="team-name-input" id="nameB" value="Time B" maxlength="16" placeholder="Time B">
-            </div>
-
-            <!-- Placar principal -->
+            <!-- ── PLACAR PRINCIPAL (centro) ───────────── -->
             <div class="placar-row">
 
                 <div class="time-col">
@@ -98,18 +103,23 @@
 
             </div>
 
-            <!-- Ações -->
-            <div class="actions-row">
-                <button class="btn-action" id="btnProxSet" onclick="proxSet()">Próximo Set →</button>
-                <button class="btn-action btn-action-warn" onclick="resetSet()">↺ Reiniciar Set</button>
-                <button class="btn-action btn-action-danger" onclick="resetAll()">✕ Zerar Tudo</button>
+            <!-- ── COLUNA DIREITA (landscape) ──────────── -->
+            <div class="right-panel-landscape">
+
+                <!-- Ações -->
+                <div class="actions-row">
+                    <button class="btn-action"             id="btnProxSet" onclick="proxSet()">Próximo Set →</button>
+                    <button class="btn-action btn-action-warn"             onclick="resetSet()">↺ Reiniciar Set</button>
+                    <button class="btn-action btn-action-danger"           onclick="resetAll()">✕ Zerar Tudo</button>
+                </div>
+
+                <!-- Histórico de sets -->
+                <div class="sets-history" id="setsHistory"></div>
+
+                <!-- Banner vencedor -->
+                <div class="winner-banner" id="winnerBanner" style="display:none"></div>
+
             </div>
-
-            <!-- Histórico de sets -->
-            <div class="sets-history" id="setsHistory"></div>
-
-            <!-- Banner vencedor -->
-            <div class="winner-banner" id="winnerBanner" style="display:none"></div>
 
         </main>
     </div>
